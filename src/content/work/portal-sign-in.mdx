@@ -1,0 +1,70 @@
+---
+title: "Moving two portals onto a new sign-in"
+summary: "I moved our customer and supplier portals from a hosted identity service onto the company's own sign-in, in one large change."
+date: 2026-11-13
+years: "2026"
+role: "Developer: moved both portals onto the new sign-in"
+tech: ["Claude Code", "Passkeys", "Python", "TypeScript"]
+draft: true
+---
+
+import SignInMockup from '../../components/SignInMockup.astro';
+
+## The problem
+
+The internal platform I describe in [the first case study](/work/job-visibility/) has two portals: one for customers and one for suppliers. It's still in development. Until now, both portals signed people in through a hosted identity service.
+
+The company has written its own sign-in, and the portals needed to move onto it.
+
+That sounds like a swap of one login screen for another, but it touched more than the screen. <!-- UNVERIFIED: ask Brad -->
+
+## What the new sign-in does
+
+A person can sign in with an emailed six-digit code, a passkey, or a Microsoft or Google account.
+
+The portals are invitation-only. A customer or supplier can be limited to its own approved email domains, and each can have its own security tier.
+
+A code is only emailed to an address the system recognises. Every address gets the same "check your email" screen, with the same limits and the same cool-down, so the screen gives nothing away about whether an address is known. The drawing below is a made-up version of that screen.
+
+<SignInMockup />
+
+## My part
+
+A colleague designed the new sign-in. They wrote the specs and the mock-ups, and built the core sign-in module and the security tiers. They also reviewed my work closely, over several rounds.
+
+I built the change that moved both portals onto it. That included:
+
+- separating the people we know at a customer (contacts) from the people who sign in (portal users), keeping everyone's data
+- changing the order contact on quotes and orders from a person record to an email address
+- letting customer admins see and manage which of their colleagues have access
+- the staff-side screens for portal access
+- the data migrations
+- later, the Microsoft and Google buttons and the wording of the sign-in notices
+
+I also fixed a few existing bugs that turned up along the way.
+
+The migrations are all reversible. Where rolling back would lose data, the migration refuses to run.
+
+## How we approached it
+
+It had to go in as one large change. A sign-in was already in place, so the new one could not arrive in parts. I kept the work as a draft, to be merged all at once when it was ready.
+
+We build with AI agents (Claude Code) inside a structured process, and the first case study says more about that. Agents built parts of this change. I made the decisions and reviewed what came back.
+
+## What was hard
+
+Less than you might expect. Nothing in this work was especially hard, mostly thanks to the AI tooling: a complicated process was simplified.
+
+The work was complicated, though. It reached most parts of the system, the data had to move safely, and every piece had to land together. Having a colleague's design to build to, and their close review, helped. <!-- UNVERIFIED: ask Brad -->
+
+## What happened
+
+The new sign-in is built and ready for release when the platform goes live.
+
+What I can point to is what it does. People can only get in by invitation. A customer can be held to its approved domains. Passkeys are an option. And the sign-in screen does not reveal who we know.
+
+I can't say yet how it will feel for customers and suppliers, because nobody outside the company is using it. <!-- UNVERIFIED: ask Brad -->
+
+## What I would do differently
+
+I would have preferred smaller changes across several pull requests. They are easier to review and easier to reason about. <!-- UNVERIFIED: ask Brad --> Because a sign-in already existed, that wasn't possible here, so it had to be one large draft that went in at once.
