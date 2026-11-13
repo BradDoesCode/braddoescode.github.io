@@ -1,0 +1,35 @@
+---
+// An illustrative "check your email" sign-in screen, drawn in HTML and CSS. The
+// wording, the address and the layout are invented for this page. It is not a
+// screenshot and not taken from any real system, and nothing in it is
+// interactive: the code boxes and the other ways in are a picture, so they are
+// plain text in spans, hidden from nothing but not focusable. Labelled as an
+// illustrative example.
+//
+// Styles are in illustrations.css (the .si- classes). Tokens only, no style
+// attributes, no script. The screen is capped in width and wraps at 320px.
+---
+
+<figure class="si">
+  <p class="illus-tag">Illustrative example: made up for this page, not a real screen</p>
+  <div class="si__screen" role="group" aria-labelledby="si-title">
+    <p class="si__title" id="si-title">Now check your inbox</p>
+    <p class="si__text">
+      We’ve sent a sign-in code to <span class="si__address">sam@example.com</span>, as long as it’s an address we already know.
+    </p>
+    <p class="si__label">Enter your code</p>
+    <p class="si__code" aria-hidden="true">
+      <span class="si__digit"></span><span class="si__digit"></span><span class="si__digit"></span><span class="si__digit"></span><span class="si__digit"></span><span class="si__digit"></span>
+    </p>
+    <p class="si__note">Need another code? You can ask again after a short wait.</p>
+    <p class="si__or">Prefer a different route?</p>
+    <ul class="si__ways">
+      <li class="si__way">Passkey</li>
+      <li class="si__way">Microsoft</li>
+      <li class="si__way">Google</li>
+    </ul>
+  </div>
+  <figcaption class="illus-caption">
+    The screen looks the same for every address, so it does not say whether we know the person.
+  </figcaption>
+</figure>

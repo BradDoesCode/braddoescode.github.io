@@ -1,0 +1,63 @@
+---
+title: "Replacing passwords on our portals"
+summary: "We replaced password sign-in on our customer and supplier portals with our own. I built it from a colleague's design and moved both portals onto it."
+date: 2026-11-13
+years: "2026"
+role: "Developer: built the new sign-in from the design"
+tech: ["Claude Code", "Passkeys", "Python", "TypeScript"]
+draft: false
+---
+
+import SignInMockup from '../../components/SignInMockup.astro';
+
+## The problem
+
+The internal platform I describe in [the case study on job visibility](/work/job-visibility/) has two portals: one for customers and one for suppliers. It's still in development. Until now, both portals signed people in through a hosted identity service, and a password was what kept each account safe. We didn't want a password to be the security any more.
+
+The obvious alternative was a hosted single sign-on provider. The ones we looked at were all hosted in the US, so we didn't go that way. We built our own sign-in instead, and the portals needed to move onto it.
+
+## What the new sign-in does
+
+A person can sign in with an emailed six-digit code, a passkey, or a Microsoft or Google account.
+
+The portals are invitation-only. A customer or supplier can be limited to its own approved email domains, and each can have its own security tier.
+
+A code is only emailed to an address the system recognises. Every address gets the same "check your email" screen, with the same limits and the same cool-down, so the screen gives nothing away about whether an address is known. The drawing below is a made-up version of that screen.
+
+<SignInMockup />
+
+## My part
+
+A colleague designed the new sign-in and wrote the specs and mock-ups. They also built its foundations: the core sign-in module and the security tiers. I built the rest from that design, and they reviewed my work closely over several rounds.
+
+That covered:
+
+- the sign-in screens in both portals, and the email that carries the code
+- the check that lets a signed-in person into a portal
+- moving both portals onto the new sign-in and removing the old one
+- separating the people we know at a customer from the users who sign in
+- letting customer admins see and manage which of their colleagues have access
+- the staff screens for portal access and security tiers
+- letting the order contact on a quote or order be any email address
+- moving the existing data across
+- later, the Microsoft and Google buttons and the wording of the sign-in notices
+
+I also fixed a few existing bugs that turned up along the way.
+
+The data migrations are all reversible. If undoing one would lose data, it refuses to undo.
+
+## How we approached it
+
+It had to go in as one large change. A sign-in was already in place, so the new one could not arrive in parts. I kept it as one draft and merged it in one go once it was ready.
+
+We build with AI agents (Claude Code) inside a structured process, which that case study says more about. Agents built parts of this change. I made the decisions and reviewed what came back.
+
+## What I would do differently
+
+I would have preferred smaller changes across several pull requests. With a sign-in already in place, that wasn't an option this time.
+
+## What happened
+
+The new sign-in is built and ready for release when the platform goes live.
+
+Building your own sign-in is usually a long job. This one took about two weeks, from my colleague's first design to my last follow-up change. My part took about a week of that.
