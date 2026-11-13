@@ -1,9 +1,9 @@
 ---
 title: "Moving two portals onto a new sign-in"
-summary: "We replaced password sign-in on our customer and supplier portals with our own, and I moved both portals onto it in one large change."
+summary: "We replaced password sign-in on our customer and supplier portals with our own. I built it from a colleague's design and moved both portals onto it."
 date: 2026-11-13
 years: "2026"
-role: "Developer: moved both portals onto the new sign-in"
+role: "Developer: built the new sign-in from the design"
 tech: ["Claude Code", "Passkeys", "Python", "TypeScript"]
 draft: true
 ---
@@ -28,20 +28,23 @@ A code is only emailed to an address the system recognises. Every address gets t
 
 ## My part
 
-A colleague designed the new sign-in. They wrote the specs and the mock-ups, and built the core sign-in module and the security tiers. They also reviewed my work closely, over several rounds.
+A colleague designed the new sign-in and wrote the specs and mock-ups. They also built its foundations: the core sign-in module and the security tiers. I built the rest from that design, and they reviewed my work closely over several rounds.
 
-I built the change that moved both portals onto it. That included:
+That covered:
 
+- the sign-in screens in both portals, and the email that carries the code
+- the check that lets a signed-in person into a portal
+- moving both portals onto the new sign-in and removing the old one
 - separating the people we know at a customer from the users who sign in
-- letting the order contact on a quote or order be any email address
 - letting customer admins see and manage which of their colleagues have access
-- the staff-side screens for portal access
-- the data migrations
+- the staff screens for portal access and security tiers
+- letting the order contact on a quote or order be any email address
+- moving the existing data across
 - later, the Microsoft and Google buttons and the wording of the sign-in notices
 
 I also fixed a few existing bugs that turned up along the way.
 
-The migrations are all reversible. If undoing one would lose data, it refuses to undo.
+The data migrations are all reversible. If undoing one would lose data, it refuses to undo.
 
 ## How we approached it
 
@@ -49,16 +52,12 @@ It had to go in as one large change. A sign-in was already in place, so the new 
 
 We build with AI agents (Claude Code) inside a structured process, which that case study says more about. Agents built parts of this change. I made the decisions and reviewed what came back.
 
-## What was hard
+## What I would do differently
 
-Less than you might expect. The process was complicated, but nothing in it was especially hard, mostly thanks to the AI tooling.
+I would have preferred smaller changes across several pull requests. With a sign-in already in place, that wasn't an option this time.
 
 ## What happened
 
 The new sign-in is built and ready for release when the platform goes live.
 
-Building your own sign-in is usually a long job. This one took about two weeks, from my colleague's first design to my last follow-up change. My part, moving both portals onto it, took about a week of that.
-
-## What I would do differently
-
-I would have preferred smaller changes across several pull requests. With a sign-in already in place, that wasn't an option this time.
+Building your own sign-in is usually a long job. This one took about two weeks, from my colleague's first design to my last follow-up change. My part took about a week of that.
