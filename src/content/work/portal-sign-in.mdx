@@ -1,6 +1,6 @@
 ---
 title: "Moving two portals onto a new sign-in"
-summary: "I moved our customer and supplier portals from a hosted identity service onto the company's own sign-in, in one large change."
+summary: "We replaced password sign-in on our customer and supplier portals with our own, and I moved both portals onto it in one large change."
 date: 2026-11-13
 years: "2026"
 role: "Developer: moved both portals onto the new sign-in"
@@ -12,9 +12,9 @@ import SignInMockup from '../../components/SignInMockup.astro';
 
 ## The problem
 
-The internal platform I describe in [the case study on job visibility](/work/job-visibility/) has two portals: one for customers and one for suppliers. It's still in development. Until now, both portals signed people in through a hosted identity service.
+The internal platform I describe in [the case study on job visibility](/work/job-visibility/) has two portals: one for customers and one for suppliers. It's still in development. Until now, both portals signed people in through a hosted identity service, and a password was what kept each account safe. We didn't want a password to be the security any more.
 
-The portals now needed to move onto the company's own sign-in.
+The obvious alternative was a hosted single sign-on provider. The ones we looked at were all hosted in the US, so we didn't go that way. We built our own sign-in instead, and the portals needed to move onto it.
 
 ## What the new sign-in does
 
@@ -56,6 +56,8 @@ Less than you might expect. The process was complicated, but nothing in it was e
 ## What happened
 
 The new sign-in is built and ready for release when the platform goes live.
+
+Building your own sign-in is usually a long job. This one took about two weeks, from my colleague's first design to my last follow-up change. My part, moving both portals onto it, took about a week of that.
 
 ## What I would do differently
 
