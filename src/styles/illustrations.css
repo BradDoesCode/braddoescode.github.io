@@ -1017,6 +1017,12 @@ main .case-figure section.case-figure__scroll {
 /* ---------- A sign-in screen: "check your email" ---------- */
 /* A picture of a screen, so nothing here is a control. */
 
+@media print {
+  .si {
+    break-inside: avoid;
+  }
+}
+
 .si {
   margin: var(--space-5) 0;
   max-width: none;
@@ -1045,10 +1051,6 @@ main .case-figure section.case-figure__scroll {
   max-width: none;
   font-size: var(--step--1);
   line-height: 1.5;
-}
-
-.si__note {
-  color: var(--fg);
 }
 
 .si__address {
@@ -1098,7 +1100,7 @@ main .case-figure section.case-figure__scroll {
 }
 
 .si__way {
-  flex: 1 1 5rem;
+  flex: 1 1 6.5rem;
   min-width: 0;
   margin: 0;
   padding: var(--space-2) var(--space-3);
